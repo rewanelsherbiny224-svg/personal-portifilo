@@ -181,3 +181,18 @@
     });
   }
 })();
+
+/* Films: click to play with sound, one at a time */
+(function () {
+  var players = [].slice.call(document.querySelectorAll("[data-film]"));
+  function stop(p) { var v = p.querySelector("video"); v.muted = true; v.pause(); p.classList.remove("sound"); p.querySelector(".film-play").innerHTML = '<span aria-hidden="true">&#9654;</span> Play with sound'; }
+  players.forEach(function (p) {
+    var v = p.querySelector("video"), b = p.querySelector(".film-play");
+    p.addEventListener("click", function () {
+      if (v.paused || v.muted) {
+        players.forEach(function (o) { if (o !== p) stop(o); });
+        v.muted = false; v.currentTime = 0; v.play(); p.classList.add("sound"); b.textContent = "Pause";
+      } else { stop(p); }
+    });
+  });
+})();
