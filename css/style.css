@@ -100,6 +100,8 @@ svg { display: block; }
 .feature-media { background: var(--blush); overflow: hidden; aspect-ratio: 16/7; }
 .feature-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s ease; }
 .feature:hover .feature-media img { transform: scale(1.02); }
+.feature-media-video, .feature-media.feature-media-video { aspect-ratio: auto; }
+.feature-media video { width: 100%; height: auto; aspect-ratio: 1440 / 646; display: block; }
 .feature-body { padding: 32px 36px 36px; }
 .feature-num { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dusty); font-weight: 500; margin-bottom: 8px; }
 .feature-body h4 { font-family: var(--ff-head); font-weight: 500; font-size: 1.7rem; line-height: 1.25; color: var(--choc); margin-bottom: 12px; }
